@@ -133,8 +133,10 @@ export function calculateBill(data, pureRate) {
 
   } else if (purity === '750') {
     rate = parseFloat(pureRate) * 0.75;
-
-    if      (wt <= 0.5)  { perPc = true; making = 1500; }
+    if(['lckt'].includes(name) || ['LCKT'].includes(name)){
+     making = 0.25; // dilip ji bareja ke liye
+    }
+    else if      (wt <= 0.5)  { perPc = true; making = 1500; }
     else if (wt <= 0.8)  { perPc = true; making = 2000; }
     else if (wt <= 1.0)  { perPc = true; making = 2500; }
     else if (wt <= 1.5)  { perPc = true; making = 3000; }
